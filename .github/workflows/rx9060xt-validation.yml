@@ -1,0 +1,31 @@
+name: RX 9060 XT candidate validation
+
+on:
+  pull_request:
+  push:
+    branches: [rx9060xt-shader-audit]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rx9060xt-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  windows-validation:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install pinned Rust toolchain
+        run: rustup toolchain install
+      - uses: Swatinem/rust-cache@v2
+      - name: Run workspace tests
+        run: cargo test --workspace --locked --all-targets
+      - name: Build optimized Windows release
+        run: cargo build --package larp --release --locked
