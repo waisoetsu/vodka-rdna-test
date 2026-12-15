@@ -1,6 +1,7 @@
 name: RX 9060 XT candidate validation
 
 on:
+  pull_request:
   push:
     branches: [rx9060xt-shader-audit]
   workflow_dispatch:
